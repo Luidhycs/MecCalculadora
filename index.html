@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Calculadora | Strokemaster v23.0
+  </title>
+  <link href="assets/css/style.css?v=23" rel="stylesheet"/>
+  <script defer="" src="assets/js/script.js?v=22">
+  </script>
+ </head>
+ <body>
+  <main>
+   <header class="site-header">
+    <div class="brand-heading">
+     <img class="brand-logo" src="assets/img/logo-strokemaster.png" alt="Logo Strokemaster" width="54" height="54" />
+     <div class="brand-copy">
+      <p class="brand-eyebrow">MECÂNICA DA PRAIA</p>
+      <h1>STROKEMASTER</h1>
+      <p class="brand-subtitle">CALCULADORA DE SERVIÇOS</p>
+     </div>
+    </div>
+   </header>
+   <section class="panel client">
+    <h2>
+     Tipo de cliente
+    </h2>
+    <div class="switch">
+     <button aria-pressed="true" id="normal">
+      Cliente normal
+     </button>
+     <button aria-pressed="false" id="parceiro">
+      Cliente parceiro
+     </button>
+    </div>
+   </section>
+   <div class="layout">
+    <div class="catalog panel">
+     <div class="category-label">
+      CATEGORIAS
+     </div>
+     <nav aria-label="Categorias" class="tabs" role="tablist">
+      <button aria-controls="pane-services" aria-selected="true" id="tab-services" role="tab">
+       Serviços
+       <span class="count" id="count-services">
+       </span>
+      </button>
+      <button aria-controls="pane-products" aria-selected="false" id="tab-products" role="tab" tabindex="-1">
+       Produtos vendidos
+       <span class="count" id="count-products">
+       </span>
+      </button>
+      <button aria-controls="pane-tunes" aria-selected="false" id="tab-tunes" role="tab" tabindex="-1">
+       Tunagens e modificações
+       <span class="count" id="count-tunes">
+       </span>
+      </button>
+     </nav>
+     <section aria-labelledby="tab-services" id="pane-services" role="tabpanel">
+      <div class="category-head">
+       <h2>
+        Serviços
+       </h2>
+       <span>
+        Valor unitário
+       </span>
+      </div>
+      <div class="items" id="services">
+      </div>
+     </section>
+     <section aria-labelledby="tab-products" hidden="" id="pane-products" role="tabpanel">
+      <div class="category-head">
+       <h2>
+        Produtos vendidos
+       </h2>
+       <span>
+        Valor unitário
+       </span>
+      </div>
+      <div class="items" id="products">
+      </div>
+     </section>
+     <section aria-labelledby="tab-tunes" hidden="" id="pane-tunes" role="tabpanel">
+      <div class="category-head">
+       <h2>
+        Tunagens e modificações
+       </h2>
+      </div>
+      <div class="tune-switch" aria-label="Modo de tunagem">
+       <button id="mode-performance" type="button" aria-pressed="true">Performance</button>
+       <button id="mode-manual" type="button" aria-pressed="false">Valor manual</button>
+      </div>
+      <div id="performance-pane">
+       <div class="performance-heading">
+        <span>Selecione as peças por categoria</span>
+        <span id="performance-selection" aria-live="polite"></span>
+       </div>
+       <div class="performance-totals" aria-live="polite">
+        <div><span>Base das tunagens</span><strong id="performance-base">R$ 0,00</strong></div>
+        <div><span>Total das tunagens</span><strong id="performance-total">R$ 0,00</strong></div>
+       </div>
+       <nav id="performance-nav" aria-label="Categorias de performance"></nav>
+       <div id="performance-catalog"></div>
+      </div>
+      <div id="manual-pane" hidden>
+      <form id="tune-form">
+       <label for="tune-name">
+        Descrição (opcional)
+       </label>
+       <input id="tune-name" placeholder="Ex.: pintura, suspensão"/>
+       <label for="tune-value">
+        Valor original (R$)
+       </label>
+       <div class="input-row">
+        <input id="tune-value" inputmode="decimal" placeholder="Ex.: 10.000,00" required="" type="text" maxlength="22"/>
+        <button class="primary" type="submit">
+         Adicionar
+        </button>
+       </div>
+      </form>
+      <p class="muted">
+       Todas as peças e modificações são somadas. A taxa de R$ 400,00 e o acréscimo de 25% são aplicados uma única vez.
+      </p>
+      <div aria-live="polite" id="tune-preview">
+      </div>
+      <div id="tunes">
+      </div>
+      </div>
+     </section>
+    </div>
+    <aside class="panel summary">
+     <div class="summary-head">
+      <h2>
+       Resumo de orçamento
+      </h2>
+      <span class="tag" id="client-label">
+       Cliente normal
+      </span>
+     </div>
+     <div aria-live="polite" id="summary-items">
+     </div>
+     <div class="discount">
+      <button aria-expanded="false" class="secondary" id="discount-toggle">
+       Aplicar desconto
+      </button>
+      <div hidden="" id="discount-fields">
+       <label for="discount-value">
+        Desconto adicional sobre o subtotal (%)
+       </label>
+       <input id="discount-value" max="100" min="0" step="0.01" type="number" value="0"/>
+       <p class="muted">Aplicado após os preços do tipo de cliente selecionado.</p>
+      </div>
+     </div>
+     <div class="totals">
+      <div>
+       <span>
+        Subtotal
+       </span>
+       <strong id="subtotal">
+       </strong>
+      </div>
+      <div>
+       <span>
+        Desconto
+       </span>
+       <strong id="discount-amount">
+       </strong>
+      </div>
+     </div>
+     <div class="grand">
+      <span>
+       TOTAL GERAL
+      </span>
+      <strong id="total">
+      </strong>
+     </div>
+     <div class="summary-actions">
+      <button class="primary full" id="copy">
+      Copiar resumo
+     </button>
+     <button class="secondary full" id="clear">
+      Limpar calculadora
+     </button>
+     </div>
+     <p class="muted" id="status" role="status">
+     </p>
+    </aside>
+   </div>
+  </main>
+ </body>
+</html>
