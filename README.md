@@ -1,36 +1,102 @@
-# StrokeMaster — Calculadora
+# Strokemaster | Calculadora de Serviços
 
-Calculadora de serviços, produtos e tunagem da Mecânica da Praia. Site estático: não precisa instalar nada.
+Calculadora de orçamentos desenvolvida para a Mecânica da Praia — Strokemaster, no GTA RP. O projeto facilita os atendimentos, automatiza os cálculos e reúne serviços, produtos e modificações de veículos em uma única interface.
 
-## Estrutura
+## Funcionalidades
 
-```
-index.html          página (só a estrutura)
-css/styles.css      todo o visual (cores, layout, celular e computador)
-js/
-  format.js         utilitários: moeda BRL, escape de HTML
-  data.js           PREÇOS e catálogo de performance  ← edite aqui para mudar valores
-  icons.js          ícones em SVG
-  state.js          estado (carrinho, tipo de cliente, modo de tunagem)
-  calc.js           cálculos: itens, tunagem e total
-  render.js         desenha cartões, categorias e resumo
-  quote.js          texto do orçamento e botão de copiar
-  app.js            eventos e inicialização
-assets/             logo, ícone da aba (favicon) e ícone para celular
-```
+- Tabelas de preços específicas para clientes normais e parceiros.
+- Seleção de serviços e produtos com quantidades editáveis.
+- Catálogo de tunagens de performance dividido em motor, transmissão, suspensão, freios, turbo e blindagem.
+- Modo de tunagem por seleção de peças de performance ou valor manual.
+- Aplicação de descontos personalizados por porcentagem.
+- Resumo detalhado do orçamento, atualizado automaticamente e disponível para copiar.
+- Interface responsiva para computadores, tablets e celulares.
+- Arquitetura modular para facilitar a manutenção e atualização dos preços.
 
-## Regra da tunagem
+## Como utilizar
 
-`total da tunagem = (base + taxa fixa) × (1 + percentual)` — hoje: taxa fixa R$ 400 e 25%.
-Sem base (nenhuma peça e nenhum valor manual), a taxa fixa não é cobrada.
-A base é a soma das peças de performance marcadas ou o valor digitado no modo "Valor manual".
+1. Selecione o tipo de cliente: normal ou parceiro.
+2. Adicione os serviços e produtos desejados, informando as quantidades.
+3. Na categoria **Tunagens e modificações**, selecione as peças de performance ou informe o valor da modificação no modo manual.
+4. Aplique um desconto personalizado, se necessário.
+5. Confira o valor final e utilize **Copiar resumo** para compartilhar o orçamento.
 
-## Como mudar preços
+Para iniciar um novo orçamento, utilize **Limpar calculadora**.
 
-Abra `js/data.js`. Os serviços e produtos ficam em `PRICES` (um bloco por tipo de cliente),
-e as peças em `PERF_CATALOG`. O percentual e a taxa fixa são `tuningPercent` e `tuningFixedFee`.
+## Regras de cálculo
 
-## Como publicar (GitHub Pages)
+A calculadora utiliza tabelas específicas de preços para cada tipo de cliente. A parceria não representa um desconto percentual sobre todo o orçamento.
 
-Envie todos os arquivos para o repositório, mantendo as pastas, e ative o GitHub Pages
-na branch principal. Também funciona abrindo `index.html` direto no navegador.
+### Tunagens e modificações
+
+O valor base da tunagem corresponde à soma das peças de performance selecionadas ou ao valor informado no modo manual.
+
+Sobre essa base, é aplicada uma taxa fixa de R$ 400,00, seguida de um acréscimo de 25%.
+
+**Total da tunagem = (Valor base + Taxa fixa) × (1 + Percentual)**
+
+A taxa e o acréscimo são aplicados uma única vez, tanto para clientes normais quanto para parceiros. Quando não há valor base, nenhuma taxa de tunagem é cobrada.
+
+**Exemplo:**
+
+| Descrição | Valor |
+|---|---:|
+| Valor base | R$ 100.000,00 |
+| Taxa fixa | R$ 400,00 |
+| Acréscimo de 25% | R$ 25.100,00 |
+| Total da tunagem | R$ 125.500,00 |
+
+### Total do orçamento
+
+O subtotal reúne os serviços, os produtos e o total das tunagens. Quando informado, o desconto personalizado é aplicado sobre esse subtotal para calcular o valor final do orçamento.
+
+## Tecnologias
+
+O projeto utiliza HTML5, CSS3 e JavaScript puro, sem frameworks, dependências externas ou banco de dados.
+
+A aplicação é inteiramente estática e possui uma estrutura modular, separando os dados, os cálculos, o estado da aplicação e a renderização da interface.
+
+## Estrutura do projeto
+
+| Arquivo ou diretório | Responsabilidade |
+|---|---|
+| `index.html` | Estrutura da interface. |
+| `css/styles.css` | Identidade visual, layout e responsividade. |
+| `js/format.js` | Formatação monetária e escape de HTML. |
+| `js/data.js` | Tabelas de preços, catálogo de performance e configurações. |
+| `js/icons.js` | Ícones em SVG. |
+| `js/state.js` | Gerenciamento do estado da aplicação. |
+| `js/calc.js` | Regras de cálculo dos itens, tunagens e orçamento. |
+| `js/render.js` | Renderização dos cartões, categorias e resumo. |
+| `js/quote.js` | Geração e cópia do resumo do orçamento. |
+| `js/app.js` | Inicialização da aplicação e gerenciamento de eventos. |
+| `assets/` | Logo, favicon e ícone para dispositivos móveis. |
+
+## Atualização de preços
+
+Os preços e as configurações comerciais estão centralizados no arquivo `js/data.js`, permitindo realizar alterações sem modificar as regras de cálculo ou a estrutura da interface.
+
+| Configuração | Descrição |
+|---|---|
+| `PRICES` | Tabelas de preços de serviços e produtos por tipo de cliente. |
+| `PERF_CATALOG` | Catálogo e valores das peças de performance. |
+| `tuningPercent` | Percentual de acréscimo sobre as tunagens. |
+| `tuningFixedFee` | Taxa fixa aplicada às tunagens. |
+
+## Execução local
+
+Para executar o projeto localmente, basta abrir o arquivo `index.html` no navegador.
+
+Não é necessário instalar dependências ou configurar um banco de dados.
+
+## Publicação no GitHub Pages
+
+1. Envie os arquivos do projeto para a raiz de um repositório no GitHub, mantendo a estrutura de diretórios.
+2. Acesse **Settings → Pages**.
+3. Em **Source**, escolha **Deploy from a branch**.
+4. Selecione a branch `main` e a pasta `/ (root)`.
+5. Clique em **Save** e acesse o endereço disponibilizado pelo GitHub.
+
+---
+
+Projeto desenvolvido para auxiliar os atendimentos da Strokemaster no GTA RP.
