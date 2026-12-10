@@ -17,6 +17,7 @@ function buildQuoteText() {
   if (tuning) {
     lines.push(
       "", "TUNAGEM/MODIFICAÇÕES",
+      ...(state.aesthetic ? [`- Estética: ${brl(state.aesthetic)}`] : []),
       `- Base das tunagens: ${brl(tuning.base)}`,
       `- Taxa fixa: ${brl(table().tuningFixedFee)}`,
       `- Subtotal: ${brl(tuning.subtotal)}`,

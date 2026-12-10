@@ -17,8 +17,8 @@ function selectedItems(kind) {
     });
 }
 
-/* Peças de performance só contam no modo "perf". */
-const selectedParts = () => (state.mode === "perf" ? selectedItems("perf") : []);
+/* Peças de performance marcadas (contam em qualquer aba aberta). */
+const selectedParts = () => selectedItems("perf");
 
 function calcTuning(base, fixedFee, percent) {
   const subtotal = base + fixedFee;
@@ -26,9 +26,9 @@ function calcTuning(base, fixedFee, percent) {
   return { base, subtotal, surcharge, total: subtotal + surcharge };
 }
 
-/* Detalhe da tunagem, ou null quando não há base (sem base, não cobra a taxa fixa). */
+/* Detalhe da tunagem, ou null quando não há base (sem peças e sem estética, não cobra a taxa fixa). */
 function getTuning() {
-  const base = state.mode === "perf" ? sumOf(selectedItems("perf")) : state.tuning;
+  const base = sumOf(selectedParts()) + state.aesthetic; // performance + estética
   return base ? calcTuning(base, table().tuningFixedFee, table().tuningPercent) : null;
 }
 

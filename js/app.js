@@ -22,8 +22,8 @@ function handleClick(event) {
   const clientButton = event.target.closest("#seg button");
   if (clientButton) { state.type = clientButton.dataset.t; return render(); }
 
-  const modeButton = event.target.closest("#mseg button");
-  if (modeButton) { state.mode = modeButton.dataset.m; return render(); }
+  const tabButton = event.target.closest("#mseg button");
+  if (tabButton) { state.tab = tabButton.dataset.m; return render(); }
 
   const target = event.target.closest("[data-a]");
   if (!target || target.dataset.a === "set") return;
@@ -56,17 +56,17 @@ function handleQuantityInput(event) {
   renderReceipt();
 }
 
-function handleManualTuningInput(event) {
+function handleAestheticInput(event) {
   const digits = event.target.value.replace(/\D/g, "").slice(0, MAX_MANUAL_DIGITS);
-  state.tuning = Number(digits) || 0;
+  state.aesthetic = Number(digits) || 0;
   event.target.value = digits ? `R$ ${Number(digits).toLocaleString("pt-BR")}` : "";
-  renderReceipt();
+  render(); // atualiza resumo e o selo da aba
 }
 
 function clearAll() {
   state.cart = {};
-  state.tuning = 0;
-  $("#tuning").value = "";
+  state.aesthetic = 0;
+  $("#aesthetic").value = "";
   render();
 }
 
@@ -76,8 +76,8 @@ function init() {
   document.addEventListener("input", handleQuantityInput);
   document.addEventListener("change", event => { if (event.target.dataset.a === "set") render(); });
 
-  $("#tuning").addEventListener("input", handleManualTuningInput);
-  $("#tclear").onclick = () => { state.tuning = 0; $("#tuning").value = ""; renderReceipt(); };
+  $("#aesthetic").addEventListener("input", handleAestheticInput);
+  $("#aclear").onclick = () => { state.aesthetic = 0; $("#aesthetic").value = ""; render(); };
   $("#copy").onclick = $("#copy2").onclick = copyQuote;
   $("#clear").onclick = clearAll;
 

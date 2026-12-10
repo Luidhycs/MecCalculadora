@@ -33,7 +33,7 @@ function renderCatalog() {
     `Conta: (base + ${brl(table().tuningFixedFee)}) + ${table().tuningPercent}%.`;
 }
 
-/* ---------- Tunagens: performance e valor manual ---------- */
+/* ---------- Tunagens: performance e estética ---------- */
 
 function categoryButtonHtml([category, parts]) {
   const selected = parts.filter(part => quantityOf("perf", part.id) > 0).length;
@@ -55,14 +55,16 @@ function partRowHtml(part, multi) {
 }
 
 function renderPerformance() {
-  const performanceMode = state.mode === "perf";
-  $("#perfBox").classList.toggle("hidden", !performanceMode);
-  $("#manBox").classList.toggle("hidden", performanceMode);
+  const performanceTab = state.tab === "perf";
+  $("#perfBox").classList.toggle("hidden", !performanceTab);
+  $("#aestheticBox").classList.toggle("hidden", performanceTab);
   document.querySelectorAll("#mseg button").forEach(button =>
-    button.classList.toggle("on", button.dataset.m === state.mode));
+    button.classList.toggle("on", button.dataset.m === state.tab));
 
   const selectedCount = PERF_ITEMS.filter(part => quantityOf("perf", part.id) > 0).length;
   $("#pcount").textContent = `${selectedCount} de ${PERF_ITEMS.length} peças selecionadas`;
+  $("#tb-perf").textContent = selectedCount || "";
+  $("#tb-aesthetic").textContent = state.aesthetic ? brl(state.aesthetic) : "";
   $("#cats").innerHTML = PERF_BY_CATEGORY.map(categoryButtonHtml).join("");
 
   const multi = MULTI_CATEGORIES.has(state.category);
@@ -88,9 +90,10 @@ function receiptSection(title, items) {
 }
 
 function tuningReceipt(tuning) {
-  const source = state.mode === "perf" ? "peças" : "valor manual";
-  return `<h4>Tunagem · ${source}</h4>` +
+  const aesthetic = state.aesthetic ? receiptRow("Estética", state.aesthetic) : "";
+  return `<h4>Tunagem</h4>` +
     selectedParts().map(receiptLine).join("") +
+    aesthetic +
     receiptRow("Base das tunagens", tuning.base, true) +
     receiptRow("+ Taxa fixa", table().tuningFixedFee) +
     receiptRow(`+ Acréscimo ${table().tuningPercent}% sobre ${brl(tuning.subtotal)}`, tuning.surcharge) +

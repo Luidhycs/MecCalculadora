@@ -28,14 +28,15 @@
       <div class="pd"><h2><i data-ic="box"></i>Produtos</h2><div class="tiles" id="products"></div></div>
       <div class="tu"><h2><i data-ic="bolt"></i>Tunagens e modificações</h2>
       <div class="card">
-        <div class="seg" id="mseg"><button type="button" data-m="perf" class="on">Performance</button><button type="button" data-m="manual">Valor manual</button></div>
+        <div class="seg" id="mseg"><button type="button" data-m="perf" class="on">Performance <span class="tb" id="tb-perf"></span></button><button type="button" data-m="aesthetic">Estética <span class="tb" id="tb-aesthetic"></span></button></div>
         <div id="perfBox">
           <div class="meta"><span>Selecione as peças por categoria</span><b id="pcount"></b></div>
           <div class="cats" id="cats"></div>
           <div id="plist"></div>
         </div>
-        <div id="manBox" class="hidden">
-          <div class="tn"><input id="tuning" inputmode="numeric" autocomplete="off" placeholder="R$ valor base"><button class="ib" id="tclear" type="button">Limpar</button></div>
+        <div id="aestheticBox" class="hidden">
+          <div class="tn"><input id="aesthetic" inputmode="numeric" autocomplete="off" placeholder="R$ valor da estética"><button class="ib" id="aclear" type="button">Limpar</button></div>
+          <p class="hint">A estética soma junto com a performance, na mesma conta.</p>
         </div>
         <p class="hint" id="thint"></p>
       </div></div>
