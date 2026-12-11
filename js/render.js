@@ -8,17 +8,15 @@ const itemAttrs = (kind, id) => `data-k="${kind}" data-id="${escapeHtml(id)}"`;
 function tileHtml(kind, item) {
   const qty = quantityOf(kind, item.id);
   const attrs = itemAttrs(kind, item.id);
-  const stepper = qty
-    ? `<div class="step">
-         <button type="button" data-a="sub" ${attrs} aria-label="Menos">−</button>
-         <input class="qi" type="number" min="0" inputmode="numeric" value="${qty}" data-a="set" ${attrs} aria-label="Quantidade">
-         <button type="button" data-a="add" ${attrs} aria-label="Mais">+</button>
-       </div>`
-    : "";
-  return `<div class="tile${qty ? " on" : ""}" role="button" tabindex="0" data-a="add" ${attrs}>
+  // O controle de quantidade fica sempre visível: no PC clica-se no campo para digitar direto.
+  return `<div class="tile${qty ? " on" : ""}" data-a="add" ${attrs}>
             <div class="nm">${escapeHtml(item.name)}</div>
             <div class="pill">${brl(item.price)}</div>
-            ${stepper}
+            <div class="step">
+              <button type="button" data-a="sub" ${attrs} aria-label="Menos">−</button>
+              <input class="qi" type="number" min="0" inputmode="numeric" value="${qty}" data-a="set" ${attrs} aria-label="Quantidade">
+              <button type="button" data-a="add" ${attrs} aria-label="Mais">+</button>
+            </div>
           </div>`;
 }
 

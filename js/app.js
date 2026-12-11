@@ -18,6 +18,9 @@ function changeQuantity(kind, id, delta) {
   else delete state.cart[key];
 }
 
+/* Em telas de toque, tocar no cartão adiciona 1 item. No PC (mouse), não. */
+const tapAddsItem = () => matchMedia("(pointer: coarse)").matches;
+
 function handleClick(event) {
   const clientButton = event.target.closest("#seg button");
   if (clientButton) { state.type = clientButton.dataset.t; return render(); }
@@ -27,6 +30,8 @@ function handleClick(event) {
 
   const target = event.target.closest("[data-a]");
   if (!target || target.dataset.a === "set") return;
+  // Tocar no cartão só adiciona em telas de toque; no PC use o + ou digite a quantidade.
+  if (target.classList.contains("tile") && !tapAddsItem()) return;
   const { a: action, k: kind, id, c: category } = target.dataset;
 
   if (action === "cat") state.category = category;
@@ -46,14 +51,22 @@ function handleKeydown(event) {
   }
 }
 
-/* Quantidade digitada: atualiza o resumo na hora; redesenha tudo ao sair do campo. */
+/* Quantidade digitada: atualiza o cartão e o resumo na hora, sem redesenhar
+   (redesenhar tiraria o foco do campo e atrapalharia clicar em + logo depois). */
 function handleQuantityInput(event) {
   const { a: action, k: kind, id } = event.target.dataset;
   if (action !== "set" || kind === "perf") return; // peças de performance são sempre 1
   const qty = Math.max(0, Math.floor(Number(event.target.value)) || 0);
   if (qty) state.cart[cartKey(kind, id)] = qty;
   else delete state.cart[cartKey(kind, id)];
+  event.target.closest(".tile")?.classList.toggle("on", qty > 0);
   renderReceipt();
+}
+
+/* Ao sair do campo, mostra o número já normalizado (ex.: 3.9 vira 3, vazio vira 0). */
+function handleQuantityChange(event) {
+  const { a: action, k: kind, id } = event.target.dataset;
+  if (action === "set" && kind !== "perf") event.target.value = quantityOf(kind, id);
 }
 
 function handleAestheticInput(event) {
@@ -73,8 +86,11 @@ function clearAll() {
 function init() {
   document.addEventListener("click", handleClick);
   document.addEventListener("keydown", handleKeydown);
+  // Clicar no campo de quantidade seleciona o número inteiro, pronto para digitar por cima.
+  document.addEventListener("focusin", event => { if (event.target.dataset.a === "set") event.target.select(); });
+  document.addEventListener("mouseup", event => { if (event.target.dataset.a === "set") event.preventDefault(); });
   document.addEventListener("input", handleQuantityInput);
-  document.addEventListener("change", event => { if (event.target.dataset.a === "set") render(); });
+  document.addEventListener("change", handleQuantityChange);
 
   $("#aesthetic").addEventListener("input", handleAestheticInput);
   $("#aclear").onclick = () => { state.aesthetic = 0; $("#aesthetic").value = ""; render(); };
