@@ -81,6 +81,7 @@ function clearAll() {
   state.aesthetic = 0;
   $("#aesthetic").value = "";
   render();
+  showToast("Orçamento limpo");
 }
 
 function init() {
@@ -94,13 +95,13 @@ function init() {
 
   $("#aesthetic").addEventListener("input", handleAestheticInput);
   $("#aclear").onclick = () => { state.aesthetic = 0; $("#aesthetic").value = ""; render(); };
-  $("#copy").onclick = $("#copy2").onclick = copyQuote;
-  $("#clear").onclick = clearAll;
+  $("#clear").onclick = $("#clear2").onclick = clearAll; // botão da barra e do resumo
 
   // Resumo como "folha" no celular
   $("#rsBtn").onclick = () => document.body.classList.add("rs");
   $("#rsX").onclick = $("#scrim").onclick = () => document.body.classList.remove("rs");
 
+  initAdmin();
   document.querySelectorAll("[data-ic]").forEach(el => { el.innerHTML = svgIcon(el.dataset.ic); });
   render();
 }

@@ -61,8 +61,6 @@ function renderPerformance() {
 
   const selectedCount = PERF_ITEMS.filter(part => quantityOf("perf", part.id) > 0).length;
   $("#pcount").textContent = `${selectedCount} de ${PERF_ITEMS.length} peças selecionadas`;
-  $("#tb-perf").textContent = selectedCount || "";
-  $("#tb-aesthetic").textContent = state.aesthetic ? brl(state.aesthetic) : "";
   $("#cats").innerHTML = PERF_BY_CATEGORY.map(categoryButtonHtml).join("");
 
   const multi = MULTI_CATEGORIES.has(state.category);
@@ -84,34 +82,31 @@ const receiptRow = (label, value, strong) =>
 function receiptSection(title, items) {
   if (!items.length) return "";
   const subtotal = items.length > 1 ? receiptRow("Subtotal", sumOf(items), true) : "";
-  return `<h4>${title}</h4>${items.map(receiptLine).join("")}${subtotal}`;
+  return `<div class="rsec"><h4>${title}</h4>${items.map(receiptLine).join("")}${subtotal}</div>`;
 }
 
-function tuningReceipt(tuning) {
+function tuningReceipt(tuning, parts) {
   const aesthetic = state.aesthetic ? receiptRow("Estética", state.aesthetic) : "";
-  return `<h4>Tunagem</h4>` +
-    selectedParts().map(receiptLine).join("") +
+  return `<div class="rsec"><h4>Tunagem</h4>` +
+    parts.map(receiptLine).join("") +
     aesthetic +
     receiptRow("Base das tunagens", tuning.base, true) +
     receiptRow("+ Taxa fixa", table().tuningFixedFee) +
     receiptRow(`+ Acréscimo ${table().tuningPercent}% sobre ${brl(tuning.subtotal)}`, tuning.surcharge) +
-    receiptRow("Total da tunagem", tuning.total, true);
+    receiptRow("Total da tunagem", tuning.total, true) + "</div>";
 }
 
 function renderReceipt() {
-  const services = selectedItems("services");
-  const products = selectedItems("products");
-  const tuning = getTuning();
-  const purchases = sumOf(services) + sumOf(products);
+  const { services, products, parts, purchases, tuning, total } = summarize();
 
   let html = receiptSection("Serviços", services) + receiptSection("Produtos", products);
-  if (tuning) html += tuningReceipt(tuning);
+  if (tuning) html += tuningReceipt(tuning, parts);
   if (tuning && purchases) {
-    html += `<h4>Fechamento</h4>${receiptRow("Serviços e produtos", purchases)}${receiptRow("Tunagem", tuning.total)}`;
+    html += `<div class="rsec"><h4>Fechamento</h4>${receiptRow("Serviços e produtos", purchases)}${receiptRow("Tunagem", tuning.total)}</div>`;
   }
   $("#rbody").innerHTML = html || `<div class="empty">Toque nos itens para montar o orçamento.</div>`;
   $("#rtype").textContent = table().label;
-  $("#gt").textContent = $("#bt").textContent = brl(grandTotal());
+  $("#gt").textContent = $("#bt").textContent = brl(total);
 }
 
 function render() {

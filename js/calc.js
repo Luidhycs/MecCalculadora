@@ -26,13 +26,17 @@ function calcTuning(base, fixedFee, percent) {
   return { base, subtotal, surcharge, total: subtotal + surcharge };
 }
 
-/* Detalhe da tunagem, ou null quando não há base (sem peças e sem estética, não cobra a taxa fixa). */
-function getTuning() {
-  const base = sumOf(selectedParts()) + state.aesthetic; // performance + estética
-  return base ? calcTuning(base, table().tuningFixedFee, table().tuningPercent) : null;
+/* Tudo o que a tela precisa, calculado uma única vez por atualização.
+   tuning é null quando não há base (sem peças e sem estética, não cobra a taxa fixa). */
+function summarize() {
+  const services = selectedItems("services");
+  const products = selectedItems("products");
+  const parts = selectedParts();
+  const purchases = sumOf(services) + sumOf(products);
+  const base = sumOf(parts) + state.aesthetic; // performance + estética
+  const tuning = base ? calcTuning(base, table().tuningFixedFee, table().tuningPercent) : null;
+  return { services, products, parts, purchases, tuning, total: purchases + (tuning ? tuning.total : 0) };
 }
 
-function grandTotal() {
-  const tuning = getTuning();
-  return sumOf(selectedItems("services")) + sumOf(selectedItems("products")) + (tuning ? tuning.total : 0);
-}
+const getTuning = () => summarize().tuning;
+const grandTotal = () => summarize().total;
